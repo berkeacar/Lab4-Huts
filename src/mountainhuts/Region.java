@@ -5,8 +5,6 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.*;
 
-import static java.util.stream.Collectors.*;
-
 /**
  * Class {@code Region} represents the main facade
  * class for the mountains hut system.
@@ -43,7 +41,7 @@ public class Region {
 	 *            an array of textual ranges
 	 */
 	public void setAltitudeRanges(String... ranges) {
-
+		// to be implemented
 	}
 
 	/**
@@ -110,8 +108,8 @@ public class Region {
 	 *            the municipality in which the mountain hut is located
 	 * @return the mountain hut
 	 */
-	public MountainHut createOrGetMountainHut(String name, String category, Integer bedsNumber,
-			Municipality municipality) {
+	public MountainHut createOrGetMountainHut(String name, String category, 
+											  Integer bedsNumber, Municipality municipality) {
 		return null;
 	}
 
@@ -131,8 +129,8 @@ public class Region {
 	 *            the municipality in which the mountain hut is located
 	 * @return a mountain hut
 	 */
-	public MountainHut createOrGetMountainHut(String name, Integer altitude, String category, Integer bedsNumber,
-			Municipality municipality) {
+	public MountainHut createOrGetMountainHut(String name, Integer altitude, String category, 
+											  Integer bedsNumber, Municipality municipality) {
 		return null;
 	}
 
@@ -159,6 +157,8 @@ public class Region {
 	 *            the path of the file
 	 */
 	public static Region fromFile(String name, String file) {
+		Objects.requireNonNull(name);
+		Objects.requireNonNull(file);
 		return null;
 	}
 
@@ -170,7 +170,7 @@ public class Region {
 	 */
 	public static List<String> readData(String file) {
 		try (BufferedReader in = new BufferedReader(new FileReader(file))) {
-			return in.lines().collect(toList());
+			return in.lines().toList();
 		} catch (IOException e) {
 			System.err.println(e.getMessage());
 			return new ArrayList<>();

@@ -27,7 +27,7 @@ public class ExampleTest {
 		Municipality acceglio = r.createOrGetMunicipality("Acceglio", "Cuneo", 1200);
 		assertNotNull("Missing municipality", acceglio);
 		assertEquals("Wrong municipality name", "Acceglio", acceglio.getName());
-		assertEquals("Wrong municipality province", "Cuneo", acceglio.getProvince());
+		assertEquals("Wrong province province", "Cuneo", acceglio.getProvince());
 
 		r.createOrGetMunicipality("Bobbio Pellice", "Torino", 732);
 		
@@ -63,7 +63,6 @@ public class ExampleTest {
 		Collection<MountainHut> mountainHuts = r.getMountainHuts();
 		assertNotNull("Missing mountain huts", mountainHuts);
 		assertEquals("Wrong number of mountain huts", 167, mountainHuts.size());
-
 	}
 
 }

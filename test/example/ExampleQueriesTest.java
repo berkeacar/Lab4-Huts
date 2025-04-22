@@ -10,7 +10,7 @@ import java.util.Optional;
 import org.junit.Before;
 import org.junit.Test;
 
-public class ExampleTestQueries {
+public class ExampleQueriesTest {
 
 	private Region r;
 	
@@ -49,7 +49,5 @@ public class ExampleTestQueries {
 		Map<Long, List<String>> res6 = r.municipalityNamesPerCountOfMountainHuts();
 		assertNotNull("Missing set of municipality names per count of mountain huts", res6);
 		assertEquals("Wrong number of municipalities per count 1", 61, res6.get(1L).size());
-
 	}
-
 }

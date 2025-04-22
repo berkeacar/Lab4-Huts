@@ -31,7 +31,7 @@ The method returns an object of the class `MountainHut`.
 If a hut with the same name already exists, the method shall return it, ignoring the remaining parameters.
 
 The class `Municipality` and the class `MountainHut` shall also implement all obvious getters and setters. 
-The method `getAltitude()` in the class `MountainHut` returns an `Optional` that is empty whether the altitude of the hut was not specified in `createOrGetMountainHut()`.
+The method `getAltitude()` in the class `MountainHut` returns an `Optional` that is empty if the altitude of the hut was not specified in `createOrGetMountainHut()`.
 
 The collections containing the names of municipalities and the names huts are available through the methods `getMunicipalities()` and `getMountainHuts()`, respectively.
 
