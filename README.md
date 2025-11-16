@@ -14,7 +14,7 @@ All classes are inside the package `mountainhuts`.
 All interactions are through the class `Region`. The method `getName()` of `Region` returns the name of the region 
 as it was specified in the constructor.
 
-Huts are classified according to their altitude range, and such ranges could be freely defined according to the specific needs. Altitude ranges are defined through the method `setAltitudeRanges()` that gets as a parameter an array of strings. Each string describes an altitude range in the format `"[minValue]-[maxValue]"`. E.g., the range `"0-1000"` represents altitudes from 0 to 1,000 meters above sea level with the upper level inclusive. 
+Huts are classified according to their altitude range, and such ranges could be freely defined according to the specific needs. Altitude ranges are defined through the method `setAltitudeRanges()` that gets as a parameter an array of strings. Each string describes an altitude range in the format `"minValue-maxValue"` (e.g., `"0-1000"`). The range `"0-1000"` represents altitudes above 0 up to and including 1,000 meters above sea level (i.e., 0 < altitude ≤ 1000). 
 Ranges may be assumed non overlapping.
 
 The method `getAltitudeRange()` gets as a parameter an altitude and returns the string describing the range that contains the altitude among the ranges defined through `setAltitudeRanges()`. If no range includes the altitude, the method should return the default string `"0-INF"`.
@@ -25,12 +25,14 @@ The method `getAltitudeRange()` gets as a parameter an altitude and returns the 
 Municipalities are defined using the factory method `createOrGetMunicipality()` that gets as parameters the unique name of the municipality, the province, and its altitude. The method returns an object of class `Municipality`. 
 If a municipality with the same name already exists, the method shall return it, ignoring the remaining parameters.
 
-Mountain huts are created using the factory method `createOrGetMountainHut()` that gets as parameters the unique name of the hut, its category, number of beds, and the municipality where it is located. 
-The method `createOrGetMountainHut()` also accept an optional parameter that specifies the altitude of the hut. 
+Mountain huts are created using the factory method `createOrGetMountainHut()` which has two versions:
+- One that gets as parameters the unique name of the hut, its category, number of beds, and the municipality where it is located.
+- Another version that also accepts the altitude of the hut as a parameter (placed after the name).
+
 The method returns an object of the class `MountainHut`. 
 If a hut with the same name already exists, the method shall return it, ignoring the remaining parameters.
 
-The class `Municipality` and the class `MountainHut` shall also implement all obvious getters and setters. 
+The class `Municipality` and the class `MountainHut` shall implement getters for all properties. 
 The method `getAltitude()` in the class `MountainHut` returns an `Optional` that is empty if the altitude of the hut was not specified in `createOrGetMountainHut()`.
 
 The collections containing the names of municipalities and the names huts are available through the methods `getMunicipalities()` and `getMountainHuts()`, respectively.
@@ -77,12 +79,12 @@ The method `countMunicipalitiesPerProvince()` shall return a map with the name o
 The method `countMountainHutsPerMunicipalityPerProvince()` shall return a map with the name of the province as key and as value a second map with the name of the municipality as key, and the number of mountain huts located inside that 
 municipality as value.
 
-The method `countMountainHutsPerAltitudeRange()` shall return a map with the altitude range returned by `getAltitudeRange()` as key, and the number of huts in that altitude range (inclusive) as value. 
+The method `countMountainHutsPerAltitudeRange()` shall return a map with the altitude range returned by `getAltitudeRange()` as key, and the number of huts in that altitude range as value. 
 When no altitude is specified for the hut, do consider the altitude of the municipality.
 
 The method `totalBedsNumberPerProvince()` shall return a map with the name of the province as key, and the total number of beds available in all huts located in that province as value.
 
-The method `maximumBedsNumberPerAltitudeRange()` shall return a map with the altitude range returned by `getAltitudeRange()` as key, and as value the maximum number of beds available in a single hut in that altitude range (inclusive). When no altitude is specified for the hut, do consider the altitude of the municipality.
+The method `maximumBedsNumberPerAltitudeRange()` shall return a map with the altitude range returned by `getAltitudeRange()` as key, and as value the maximum number of beds available in a single mountain hut in that altitude range. When no altitude is specified for the hut, do consider the altitude of the municipality.
 
 The method `municipalityNamesPerCountOfMountainHuts()` shall return a map with the number of available huts as key, and a list of the municipalities including exactly that number of huts as value. 
 The list should be alphabetically sorted.

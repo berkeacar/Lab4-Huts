@@ -1,68 +1,67 @@
 package example;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
 import mountainhuts.*;
-
-import static org.junit.Assert.*;
-
 import java.util.Collection;
 
-import org.junit.Test;
-
-public class ExampleTest {
+class ExampleTest {
 
 	@Test
-	public void testR1() {
+	void testR1() {
 		Region r = new Region("Piemonte");
 		
-		assertEquals("Missing region name", "Piemonte", r.getName());
-		assertEquals("Missing range name", "0-INF", r.getAltitudeRange(1));
+		assertEquals("Piemonte", r.getName(), "Missing region name");
+		assertEquals("0-INF", r.getAltitudeRange(1), "Missing range name");
 		
 		r.setAltitudeRanges("0-1000", "1000-2000", "2000-3000");
-		assertEquals("Wrong value in range", "1000-2000", r.getAltitudeRange(1500));
+		assertEquals("1000-2000", r.getAltitudeRange(1500), "Wrong value in range");
 	}
 
 	@Test
-	public void testR2() {
+	void testR2() {
 		Region r = new Region("Piemonte");
 		
 		Municipality acceglio = r.createOrGetMunicipality("Acceglio", "Cuneo", 1200);
-		assertNotNull("Missing municipality", acceglio);
-		assertEquals("Wrong municipality name", "Acceglio", acceglio.getName());
-		assertEquals("Wrong province province", "Cuneo", acceglio.getProvince());
+		assertNotNull(acceglio, "Missing municipality");
+		assertEquals("Acceglio", acceglio.getName(), "Wrong municipality name");
+		assertEquals("Cuneo", acceglio.getProvince(), "Wrong province province");
 
 		r.createOrGetMunicipality("Bobbio Pellice", "Torino", 732);
 		
 		Collection<Municipality> ms = r.getMunicipalities();
 		
-		assertNotNull("Missing municipalities", ms);
-		assertEquals("Wrong number of municipalities", 2, ms.size());
+		assertNotNull(ms, "Missing municipalities");
+		assertEquals(2, ms.size(), "Wrong number of municipalities");
 		
 		MountainHut h = r.createOrGetMountainHut("Campo Base", 1660, "Rifugio Escursionistico",
 										   32, acceglio);
 		
-		assertNotNull("Missing hut", h);
-		assertEquals("Wrong hut name","Campo Base", h.getName());
-		assertSame("Wrong hut municipality",acceglio, h.getMunicipality());
+		assertNotNull(h, "Missing hut");
+		assertEquals("Campo Base", h.getName(), "Wrong hut name");
+		assertSame(acceglio, h.getMunicipality(), "Wrong hut municipality");
 
 		Collection<MountainHut> hs = r.getMountainHuts();
 		
-		assertNotNull("Missing huts", hs);
-		assertEquals("Wrong number of huts", 1, hs.size());
+		assertNotNull(hs, "Missing huts");
+		assertEquals(1, hs.size(), "Wrong number of huts");
 	}
 
 
 	@Test
-	public void testR3() {
+	void testR3() {
 		Region r = Region.fromFile("Piemonte", "data/mountain_huts.csv");
 
-		assertNotNull("No region from file", r);
+		assertNotNull(r, "No region from file");
 
 		Collection<Municipality> municipalities = r.getMunicipalities();
-		assertNotNull("Missing municipalities", municipalities);
-		assertEquals("Wrong number of municipalities", 94, municipalities.size());
+		assertNotNull(municipalities, "Missing municipalities");
+		assertEquals(94, municipalities.size(), "Wrong number of municipalities");
 
 		Collection<MountainHut> mountainHuts = r.getMountainHuts();
-		assertNotNull("Missing mountain huts", mountainHuts);
-		assertEquals("Wrong number of mountain huts", 167, mountainHuts.size());
+		assertNotNull(mountainHuts, "Missing mountain huts");
+		assertEquals(167, mountainHuts.size(), "Wrong number of mountain huts");
 	}
 
 }
