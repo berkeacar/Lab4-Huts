@@ -4,37 +4,37 @@ import java.util.Optional;
 
 public class MountainHut {
 	
-	private String hutName;
-	private Integer hutAlt;
-	private String category;
-	private Integer beds;
-	private Municipality location;
+	private String hName;
+	private Integer hAlt;
+	private String cat;
+	private Integer numBeds;
+	private Municipality mun;
 
 	public MountainHut(String name, Integer altitude, String category, Integer bedsNumber, Municipality municipality) {
-		this.hutName = name;
-		this.hutAlt = altitude;
-		this.category = category;
-		this.beds = bedsNumber;
-		this.location = municipality;
+		this.hName = name;
+		this.hAlt = altitude;
+		this.cat = category;
+		this.numBeds = bedsNumber;
+		this.mun = municipality;
 	}
 
 	public String getName() {
-		return hutName;
+		return hName;
 	}
 
 	public Optional<Integer> getAltitude() {
-		return Optional.ofNullable(hutAlt);
+		return Optional.ofNullable(hAlt);
 	}
 
 	public String getCategory() {
-		return category;
+		return cat;
 	}
 
 	public Integer getBedsNumber() {
-		return beds;
+		return numBeds;
 	}
 
 	public Municipality getMunicipality() {
-		return location;
+		return mun;
 	}
 }
