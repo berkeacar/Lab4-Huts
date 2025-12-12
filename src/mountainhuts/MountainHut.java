@@ -2,54 +2,39 @@ package mountainhuts;
 
 import java.util.Optional;
 
-/**
- * Represents a mountain hut
- * 
- * It includes a name, optional altitude, category,
- * number of beds and location municipality.
- *  
- *
- */
 public class MountainHut {
+	
+	private String hName;
+	private Integer hAlt;
+	private String cat;
+	private Integer numBeds;
+	private Municipality mun;
 
-	/**
-	 * Retrieves the name of the hut
-	 * @return name of the hut
-	 */
+	public MountainHut(String name, Integer altitude, String category, Integer bedsNumber, Municipality municipality) {
+		this.hName = name;
+		this.hAlt = altitude;
+		this.cat = category;
+		this.numBeds = bedsNumber;
+		this.mun = municipality;
+	}
+
 	public String getName() {
-		return null;
+		return hName;
 	}
 
-	/**
-	 * Retrieves altituted if available
-	 * 
-	 * @return optional hut altitude
-	 */
 	public Optional<Integer> getAltitude() {
-		return Optional.empty();
+		return Optional.ofNullable(hAlt);
 	}
 
-	/**
-	 * Retrieves the category of the hut
-	 * @return hut category
-	 */
 	public String getCategory() {
-		return null;
+		return cat;
 	}
 
-	/**
-	 * Retrieves the number of beds available in the hut
-	 * @return number of beds
-	 */
 	public Integer getBedsNumber() {
-		return null;
+		return numBeds;
 	}
 
-	/**
-	 * Retrieves the municipality of the hut
-	 * @return hut municipality
-	 */
 	public Municipality getMunicipality() {
-		return null;
+		return mun;
 	}
 }
