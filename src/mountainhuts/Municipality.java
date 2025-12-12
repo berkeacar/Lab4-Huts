@@ -1,24 +1,26 @@
 package mountainhuts;
 
-/**
- * Class representing a municipality that hosts a mountain hut.
- * It is a data class with getters for name, province, and altitude
- * 
- */
 public class Municipality {
-	public Municipality(String name, String province, Integer altitude) {
+	
+	private String munName;
+	private String provinceName;
+	private Integer altitudeVal;
+
+	public Municipality(String name, String prov, Integer alt) {
+		this.munName = name;
+		this.provinceName = prov;
+		this.altitudeVal = alt;
 	}
 
 	public String getName() {
-		return null;
+		return munName;
 	}
 
 	public String getProvince() {
-		return null;
+		return provinceName;
 	}
 
 	public Integer getAltitude() {
-		return null;
+		return altitudeVal;
 	}
-
 }
