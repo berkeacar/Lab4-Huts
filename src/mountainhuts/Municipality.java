@@ -2,25 +2,25 @@ package mountainhuts;
 
 public class Municipality {
 	
-	private String munName;
-	private String provinceName;
-	private Integer altitudeVal;
+	private String nameOfMun;
+	private String nameOfProv;
+	private Integer altMeters;
 
-	public Municipality(String name, String prov, Integer alt) {
-		this.munName = name;
-		this.provinceName = prov;
-		this.altitudeVal = alt;
+	public Municipality(String name, String province, Integer altitude) {
+		this.nameOfMun = name;
+		this.nameOfProv = province;
+		this.altMeters = altitude;
 	}
 
 	public String getName() {
-		return munName;
+		return nameOfMun;
 	}
 
 	public String getProvince() {
-		return provinceName;
+		return nameOfProv;
 	}
 
 	public Integer getAltitude() {
-		return altitudeVal;
+		return altMeters;
 	}
 }

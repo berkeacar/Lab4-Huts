@@ -9,59 +9,59 @@ import static java.util.stream.Collectors.*;
 
 public class Region {
 
-	private String regionName;
-	private List<String> rangeList;
-	private Map<String, Municipality> munMap;
-	private Map<String, MountainHut> hutMap;
+	private String regName;
+	private List<String> altRanges;
+	private Map<String, Municipality> munRepo;
+	private Map<String, MountainHut> hutRepo;
 
 	public Region(String name) {
-		this.regionName = name;
-		this.rangeList = new ArrayList<>();
-		this.munMap = new HashMap<>();
-		this.hutMap = new HashMap<>();
+		this.regName = name;
+		this.altRanges = new ArrayList<>();
+		this.munRepo = new HashMap<>();
+		this.hutRepo = new HashMap<>();
 	}
 
 	public String getName() {
-		return regionName;
+		return regName;
 	}
 
-	public void setAltitudeRanges(String... r) {
-		rangeList.clear();
-		for(String s : r) {
-			rangeList.add(s);
+	public void setAltitudeRanges(String... ranges) {
+		this.altRanges = new ArrayList<>();
+		for(String r : ranges) {
+			this.altRanges.add(r);
 		}
 	}
 
-	public String getAltitudeRange(Integer alt) {
-		if(alt == null) return "0-INF";
+	public String getAltitudeRange(Integer altitude) {
+		if(altitude == null) return "0-INF";
 
-		for(String s : rangeList) {
-			String[] split = s.split("-");
-			int low = Integer.parseInt(split[0]);
-			int high = Integer.parseInt(split[1]);
+		for(String rangeStr : altRanges) {
+			String[] tokens = rangeStr.split("-");
+			int low = Integer.parseInt(tokens[0]);
+			int high = Integer.parseInt(tokens[1]);
 			
-			if(alt >= low && alt <= high) {
-				return s;
+			if(altitude >= low && altitude <= high) {
+				return rangeStr;
 			}
 		}
 		return "0-INF";
 	}
 
 	public Collection<Municipality> getMunicipalities() {
-		return munMap.values();
+		return munRepo.values();
 	}
 
 	public Collection<MountainHut> getMountainHuts() {
-		return hutMap.values();
+		return hutRepo.values();
 	}
 
 	public Municipality createOrGetMunicipality(String name, String province, Integer altitude) {
-		if(munMap.containsKey(name)) {
-			return munMap.get(name);
+		if(munRepo.containsKey(name)) {
+			return munRepo.get(name);
 		}
-		Municipality newMun = new Municipality(name, province, altitude);
-		munMap.put(name, newMun);
-		return newMun;
+		Municipality m = new Municipality(name, province, altitude);
+		munRepo.put(name, m);
+		return m;
 	}
 
 	public MountainHut createOrGetMountainHut(String name, String category, Integer bedsNumber,
@@ -71,45 +71,46 @@ public class Region {
 
 	public MountainHut createOrGetMountainHut(String name, Integer altitude, String category, Integer bedsNumber,
 			Municipality municipality) {
-		if(hutMap.containsKey(name)) {
-			return hutMap.get(name);
+		if(hutRepo.containsKey(name)) {
+			return hutRepo.get(name);
 		}
-		MountainHut newHut = new MountainHut(name, altitude, category, bedsNumber, municipality);
-		hutMap.put(name, newHut);
-		return newHut;
+		MountainHut h = new MountainHut(name, altitude, category, bedsNumber, municipality);
+		hutRepo.put(name, h);
+		return h;
 	}
 
 	public static Region fromFile(String name, String file) {
-		Region reg = new Region(name);
-		List<String> fileLines = readData(file);
+		Region r = new Region(name);
+		List<String> rawLines = readData(file);
 		
-		int lineCount = 0;
-		for(String row : fileLines) {
-			lineCount++;
-			if(lineCount == 1) continue; // Skip header
+		// Header kontrolü
+		int lineNum = 0;
+		for(String line : rawLines) {
+			lineNum++;
+			if(lineNum == 1) continue; // Başlığı atla
 			
-			String[] cols = row.split(";");
+			String[] cols = line.split(";");
 			
-			// Columns mapping
-			String pName = cols[0];
-			String mName = cols[1];
-			Integer mAlt = Integer.parseInt(cols[2]);
+			// Güvenli parsing
+			String prov = cols[0];
+			String munName = cols[1];
+			Integer munAlt = Integer.parseInt(cols[2]);
 			
-			Municipality mun = reg.createOrGetMunicipality(mName, pName, mAlt);
+			Municipality mun = r.createOrGetMunicipality(munName, prov, munAlt);
 			
-			String hName = cols[3];
-			String hAltTxt = cols[4];
+			String hutName = cols[3];
+			String hutAltStr = cols[4];
 			String cat = cols[5];
 			Integer beds = Integer.parseInt(cols[6]);
 			
-			Integer finalAlt = null;
-			if(hAltTxt != null && !hAltTxt.trim().isEmpty()) {
-				finalAlt = Integer.parseInt(hAltTxt);
+			Integer hutAlt = null;
+			if(hutAltStr != null && !hutAltStr.isEmpty()) {
+				hutAlt = Integer.parseInt(hutAltStr);
 			}
 			
-			reg.createOrGetMountainHut(hName, finalAlt, cat, beds, mun);
+			r.createOrGetMountainHut(hutName, hutAlt, cat, beds, mun);
 		}
-		return reg;
+		return r;
 	}
 
 	public static List<String> readData(String file) {
@@ -120,15 +121,15 @@ public class Region {
 		}
 	}
 
-	// --- Query Methods with Lambdas instead of Method References ---
+	// --- QUERY METOTLARI (Stream API) ---
 
 	public Map<String, Long> countMunicipalitiesPerProvince() {
-		return munMap.values().stream()
+		return munRepo.values().stream()
 			.collect(groupingBy(m -> m.getProvince(), counting()));
 	}
 
 	public Map<String, Map<String, Long>> countMountainHutsPerMunicipalityPerProvince() {
-		return hutMap.values().stream()
+		return hutRepo.values().stream()
 			.collect(groupingBy(
 				h -> h.getMunicipality().getProvince(),
 				groupingBy(
@@ -139,9 +140,10 @@ public class Region {
 	}
 
 	public Map<String, Long> countMountainHutsPerAltitudeRange() {
-		return hutMap.values().stream()
+		return hutRepo.values().stream()
 			.collect(groupingBy(
 				h -> {
+					// Yükseklik yoksa belediyeninkini al
 					Integer val = h.getAltitude().orElse(h.getMunicipality().getAltitude());
 					return getAltitudeRange(val);
 				},
@@ -150,7 +152,7 @@ public class Region {
 	}
 
 	public Map<String, Integer> totalBedsNumberPerProvince() {
-		return hutMap.values().stream()
+		return hutRepo.values().stream()
 			.collect(groupingBy(
 				h -> h.getMunicipality().getProvince(),
 				summingInt(h -> h.getBedsNumber())
@@ -158,7 +160,7 @@ public class Region {
 	}
 
 	public Map<String, Optional<Integer>> maximumBedsNumberPerAltitudeRange() {
-		return hutMap.values().stream()
+		return hutRepo.values().stream()
 			.collect(groupingBy(
 				h -> {
 					Integer val = h.getAltitude().orElse(h.getMunicipality().getAltitude());
@@ -169,23 +171,23 @@ public class Region {
 	}
 
 	public Map<Long, List<String>> municipalityNamesPerCountOfMountainHuts() {
-		// 1. Calculate counts
-		Map<String, Long> tempCounts = hutMap.values().stream()
+		// 1. Önce her belediyedeki kulübe sayısını bul
+		Map<String, Long> countPerMun = hutRepo.values().stream()
 			.collect(groupingBy(
 				h -> h.getMunicipality().getName(),
 				counting()
 			));
 		
-		// 2. Invert map (Count -> List of Names)
-		return tempCounts.entrySet().stream()
+		// 2. Map'i ters çevir (Sayı -> İsim Listesi) ve isimleri sırala
+		return countPerMun.entrySet().stream()
 			.collect(groupingBy(
 				entry -> entry.getValue(),
-				TreeMap::new,
+				TreeMap::new, // Sıralı map (opsiyonel ama iyi durur)
 				mapping(
 					entry -> entry.getKey(),
-					collectingAndThen(toList(), l -> {
-						Collections.sort(l);
-						return l;
+					collectingAndThen(toList(), list -> {
+						Collections.sort(list);
+						return list;
 					})
 				)
 			));
